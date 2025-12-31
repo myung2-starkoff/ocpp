@@ -18,7 +18,7 @@ struct ocpp_ClearChargingProfile {
 };
 
 struct ocpp_ClearChargingProfile_conf {
-	int implement;
+	ocpp_profile_status_t status;
 };
 
 struct ocpp_GetCompositeSchedule {
