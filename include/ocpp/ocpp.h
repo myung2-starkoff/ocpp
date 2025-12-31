@@ -77,7 +77,7 @@ int ocpp_init(ocpp_event_callback_t cb, void *cb_ctx);
  *
  * @return 0 on success, or a negative error code on failure.
  */
-int ocpp_step(void);
+int ocpp_step(bool synced);
 
 /**
  * @bref Function to push a request to the OCPP server.

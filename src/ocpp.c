@@ -750,7 +750,7 @@ int ocpp_push_response(const struct ocpp_message *req,
 	return rc;
 }
 
-int ocpp_step(void)
+int ocpp_step(bool synced)
 {
 	const time_t now = time(NULL);
 
@@ -758,7 +758,9 @@ int ocpp_step(void)
 	{
 		process_queued_messages(&now);
 		process_incoming_messages(&now);
-		process_periodic_messages(&now);
+		if (synced) {
+			process_periodic_messages(&now);
+		}
 		process_timer_messages(&now);
 	}
 	ocpp_unlock();
